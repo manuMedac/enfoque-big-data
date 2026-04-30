@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard SmartManuTech</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        h1 {
+            color: #1a73e8;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 10px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .row-ok {
+            color: #2e7d32;
+        }
+
+        .row-alert {
+            background-color: #ffebee;
+            color: #c62828;
+            font-weight: bold;
+        }
+
+        .badge {
+            background: #c62828;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>SmartManuTech - Monitor de Sensores IoT en Tiempo Real</h1>
+
+    <div class="card">
+        <h3>Evolución de Temperatura (Ensambladora_01)</h3>
+        <canvas id="graficoTemp" height="80"></canvas>
+    </div>
+
+    <div class="card">
+        <h3>Registro de Alertas Críticas Recientes</h3>
+        <table>
+            <tr>
+                <th>Timestamp</th>
+                <th>Máquina</th>
+                <th>Temperatura</th>
+                <th>Estado del Sistema</th>
+            </tr>
+            <tr class="row-ok">
+                <td>2026-04-30 19:10:22</td>
+                <td>Ensambladora_01</td>
+                <td>67.2 ºC</td>
+                <td> NORMAL</td>
+            </tr>
+            <tr class="row-alert">
+                <td>2026-04-30 19:12:05</td>
+                <td>Ensambladora_01</td>
+                <td>88.0 ºC</td>
+                <td><span class="badge">SOBRECALENTAMIENTO</span></td>
+            </tr>
+            <tr class="row-alert">
+                <td>2026-04-30 19:14:10</td>
+                <td>Ensambladora_01</td>
+                <td>71.9 ºC</td>
+                <td><span class="badge">CONSUMO ANÓMALO (150 kW)</span></td>
+            </tr>
+            <tr class="row-ok">
+                <td>2026-04-30 19:15:30</td>
+                <td>Ensambladora_01</td>
+                <td>64.1 ºC</td>
+                <td> NORMAL</td>
+            </tr>
+            <tr class="row-alert">
+                <td>2026-04-30 19:17:15</td>
+                <td>Ensambladora_01</td>
+                <td>89.4 ºC</td>
+                <td><span class="badge"> SOBRECALENTAMIENTO / MANTENIMIENTO</span></td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('graficoTemp').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['19:08', '19:09', '19:10', '19:11', '19:12', '19:13', '19:14', '19:15', '19:16', '19:17'],
+                datasets: [{
+                    label: 'Temperatura (ºC)',
+                    data: [65.0, 68.2, 67.2, 75.1, 88.0, 82.1, 71.9, 64.1, 78.5, 89.4],
+                    borderColor: 'rgba(26, 115, 232, 1)',
+                    backgroundColor: 'rgba(26, 115, 232, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: true
+                }]
+            },
+            options: { responsive: true }
+        });
+    </script>
+</body>
+
+</html>
